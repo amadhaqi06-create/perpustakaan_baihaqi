@@ -9,7 +9,7 @@ mysqli_report(MYSQLI_REPORT_OFF);
 $host = "localhost";
 $user = "root";
 $password = ""; 
-$database   = "db_perpustakaan";
+$database   = "db_perpustakaan"; 
 
 // Membuat koneksi
 $koneksi = mysqli_connect($host, $user, $password, $database);
