@@ -22,7 +22,7 @@ if ($id > 0) {
 }
 mysqli_close($koneksi);
 
-// Bila data tidak ditemukan, kembali ke daftar anggota
+// Apabila data tidak ditemukan, kembali ke daftar anggota
 if (!$data) {
     header("Location: data.php?status=gagal");
     exit;
