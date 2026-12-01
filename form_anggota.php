@@ -5,7 +5,7 @@ $status = isset($_GET['status']) ? $_GET['status'] : '';
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Form Pendaftaran Anggota</title>
+    <title>FORM PENDAFTARAN ANGGOTA</title>
     <style>
         body {
             font-family: Arial, sans-serif;
