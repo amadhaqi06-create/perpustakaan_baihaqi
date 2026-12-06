@@ -1,9 +1,21 @@
 <?php
+session_start();
+// data.php - Menampilkan seluruh data anggota (READ)
+require_once "auth.php";
 require_once "koneksi.php";
 
-$sql = "SELECT * FROM anggota ORDER BY id DESC";
+$status = isset($_GET["status"]) ? $_GET["status"] : "";
+
+$sql = "SELECT id, nama_lengkap, email, no_hp, jenis_anggota, alamat FROM anggota ORDER BY id DESC";
 $hasil = mysqli_query($koneksi, $sql);
-$jumlah_data = mysqli_num_rows($hasil);
+
+$pesan_db = "";
+$jumlah_data = 0;
+if ($hasil) {
+    $jumlah_data = mysqli_num_rows($hasil);
+} else {
+    $pesan_db = "Gagal mengambil data: " . mysqli_error($koneksi);
+}
 ?>
 
 <!DOCTYPE html>
@@ -11,45 +23,17 @@ $jumlah_data = mysqli_num_rows($hasil);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Anggota</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-            background-color: #f9f9f9;
-        }
-        h1 {
-            color: #1f3864
-        }
-        table {
-            width: 100%;
-            background-color: #f9f9f9;
-        }
-        th {
-            background-color: #1f3864;
-            color: #ffffff;
-            padding: 8px;
-            text-align: left;
-            border-bottom: 1px solid #f9f9f9;
-        }
-        td {
-            padding: 8px;
-            border-bottom: 1px solid #f9f9f9;
-            font-size: 15px;
-            background-color: #f9f9f9;
-        }
-        .pesan-koneksi {
-            background-color: #f9f9f9;
-            border-left: 5px solid #1f3864;
-            color: green;
-            padding: 10px;
-            width: 320px;
-            font-weight: bold;
-        }
-    </style>
+    <title>Data Anggota Perpustakaan</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <h1>Data Anggota Perpustakaan</h1>
+    <a href="form_anggota.php">Tambah Anggota</a>
+    <form action="logout.php" method="POST"
+    onsubmit="return confirm('Yakin ingin logout?');">
+        <button type="submit" name="logout">Logout</button>
+    </form>
+    <p>Jumlah data anggota: <?php echo $jumlah_data; ?></p>
     <table border="1">
         <tr>
             <th>Nomor Anggota</th>
@@ -82,12 +66,15 @@ $jumlah_data = mysqli_num_rows($hasil);
                 </td>
                 <td>
                     <?php echo htmlspecialchars($baris['alamat']); ?>
-                </td>
+                </td>                
                 <td>
                     <a href="edit_anggota.php?id=<?= $baris['id']; ?>">Edit</a>
-                    <a href="hapus_anggota.php?id=<?= $baris['id']; ?>"
-                    class="btn-hapus"
-                    onclick="return confirm('Apakah Anda yakin ingin menghapus data anggota ini?');">Hapus</a>
+                    <form action="hapus_anggota.php" method="POST"
+                        onsubmit="return confirm('Apakah Anda yakin ingin menghapus data anggota ini?');">
+                        <input type="hidden" name="id"
+                            value="<?= (int)$baris['id']; ?>">
+                        <button type="submit" class="btn-hapus">Hapus</button>
+                    </form>
                 </td>
             </tr>
         <?php } ?>
