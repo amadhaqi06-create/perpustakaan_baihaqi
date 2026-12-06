@@ -8,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 }
 
 // 1. Ambil id dan data, lalu bersihkan spasi di awal/akhir
-$id            = isset($_POST["id"]) ? (int) $_POST["id"] : 0;
+$id            = isset($_POST["id"]) ? (int) $_POST["id"] : "";
 $no_anggota    = isset($_POST["no_anggota"])    ? trim($_POST["no_anggota"])    : "";
 $nama_lengkap  = isset($_POST["nama_lengkap"])  ? trim($_POST["nama_lengkap"])  : "";
 $email         = isset($_POST["email"])         ? trim($_POST["email"])         : "";
@@ -71,6 +71,7 @@ $pesan_db = "";
 
 if (empty($errors)) {
     require_once "koneksi.php";
+    require_once "auth.php";
 
     $sql = "UPDATE anggota SET no_anggota = ?, nama_lengkap = ?, email = ?, "
          . "no_hp = ?, jenis_anggota = ?, alamat = ? WHERE id = ?";
