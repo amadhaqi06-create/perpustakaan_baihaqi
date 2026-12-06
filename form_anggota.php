@@ -1,4 +1,5 @@
 <?php
+require_once "auth.php";
 $status = isset($_GET['status']) ? $_GET['status'] : '';
 ?>
 <!DOCTYPE html>
@@ -6,46 +7,13 @@ $status = isset($_GET['status']) ? $_GET['status'] : '';
 <head>
     <meta charset="UTF-8">
     <title>FORM PENDAFTARAN ANGGOTA</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-        }
-        h1 {
-            color: #1f3864
-        }
-        label {
-            display: block;
-            margin-top: 12px;
-            font-weight: bold;
-        }
-        label.pilihan {
-            display: block;
-            margin-top: 12px;
-            font-weight: normal;
-            margin-right: 16px;
-        }
-        input 
-            [type="text"], select, textarea {
-                width: 320px;
-                padding: 6px;
-            }
-        button {
-            margin-top: 16px; padding: 8px 20px;
-        }
-        .sukses {
-            background-color: #e6f4ea;
-            border-left: 5px solid #2e7d32;
-            padding: 10px;
-            width: 320px;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <h1>Form Pendaftaran Anggota Perpustakaan</h1>
 
-    <?php if ($status === 'success') { ?>
-        <p class="sukses">Data berhasil disimpan ke database.</p>
+    <?php if ($status === 'pesan-koneksi') { ?>
+        <p class="pesan-koneksi">Data berhasil disimpan ke database.</p>
     <?php } ?>
 
     <form action="proses_anggota.php" method="POST">
@@ -70,9 +38,10 @@ $status = isset($_GET['status']) ? $_GET['status'] : '';
             </select>
 
         <label for="alamat">Alamat anggota:</label>
-            <textarea name="alamat" id="alamat" rows="4"></textarea>
-
+            <textarea name="alamat" id="alamat" rows="4"></textarea><br>
+            
             <button type="submit">Daftar</button>
+            <button type="kembali" onclick="location='data.php'; return false;">Kembali</button>
         </form>
 </body>
 </html>
