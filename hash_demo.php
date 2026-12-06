@@ -17,7 +17,7 @@ $password = "Rahasia123";
  echo "<br>Verifikasi 'salah' : "; 
  echo password_verify("salah", $hash1) ? "COCOK" : "TIDAK COCOK";
  
- // Kode Tambahan
+ // Kode Tambahan 
  echo "<br>Verifikasi 'Rahasia123' : ";
 echo password_verify("Rahasia123", $hash1) ? "COCOK" : "TIDAK COCOK";
 ?>
