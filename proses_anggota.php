@@ -1,4 +1,5 @@
 <?php
+require_once "auth.php";
 // Halaman khusus dibuka melalui pengiriman form (POST)
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: form_anggota.php');
@@ -100,20 +101,7 @@ if (empty($error_message)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hasil Penyimpanan Data</title>
-    <style>
-        body { 
-            font-family: Arial, sans-serif; 
-            margin: 40px; 
-        }
-        h1 { 
-            color: #1f3864; 
-        }
-        .gagal { 
-            background: #fdecea; 
-            border-left: 5px solid #c0392b; 
-            padding: 10px; 
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <?php if (!empty($error_message)) { ?>
