@@ -35,40 +35,7 @@ $daftar_jenis = array("Mahasiswa", "Dosen", "Tenaga Kependidikan");
 <head>
     <meta charset="UTF-8">
     <title>Edit Anggota</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-        }
-        h1 {
-            color: #1f3864
-        }
-        label {
-            display: block;
-            margin-top: 12px;
-            font-weight: bold;
-        }
-        label.pilihan {
-            display: block;
-            margin-top: 12px;
-            font-weight: normal;
-            margin-right: 16px;
-        }
-        input 
-            [type="text"], select, textarea {
-                width: 320px;
-                padding: 6px;
-            }
-        button {
-            margin-top: 16px; padding: 8px 20px;
-        }
-        .sukses {
-            background-color: #e6f4ea;
-            border-left: 5px solid #2e7d32;
-            padding: 10px;
-            width: 320px;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <h1>Edit Anggota</h1>
